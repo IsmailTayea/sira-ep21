@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قصة ٢١ — كفالته ﷺ في بيت جده ووفاة جده</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0b0b0d; color:#f2efe8; font-family: "Noto Sans Arabic","Segoe UI",system-ui,sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:18px 14px 40px; }
+  h1 { font-size:20px; font-weight:700; margin:6px 0 2px; text-align:center; }
+  .sub { color:#b9b3a6; font-size:14px; margin-bottom:14px; }
+  .frame { width:100%; max-width:420px; background:#000; border-radius:14px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+  video { display:block; width:100%; height:auto; background:#000; }
+  .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
+  a.btn { display:inline-block; padding:11px 16px; border-radius:10px; text-decoration:none; font-size:14px; font-weight:600; }
+  .full { background:#c9a227; color:#141414; }
+  .light { border:1px solid #4a463d; color:#e6e1d6; }
+  .note { max-width:420px; color:#8f897d; font-size:12px; line-height:1.7; margin-top:18px; text-align:center; }
+</style>
+<h1>قصة ٢١ — كفالته ﷺ في بيت جده ووفاة جده</h1>
+<div class="sub">مراجعة الفيلم — ٧:٢٧ · 1080×1920</div>
+<div class="frame">
+  <video id="v" controls playsinline preload="metadata"
+         src="https://github.com/IsmailTayea/sira-ep21/releases/download/ep21/story21_ep21_master.mp4"></video>
+</div>
+<div class="row">
+  <a class="btn full" href="https://github.com/IsmailTayea/sira-ep21/releases/download/ep21/story21_ep21_master_full.mp4">تحميل الماستر الكامل (٧٣٠ ميجا)</a>
+  <a class="btn light" href="https://github.com/IsmailTayea/sira-ep21/releases/download/ep21/story21_ep21_master.mp4">نسخة أخف (١٥٩ ميجا)</a>
+</div>
+<div class="note">لو الفيديو ماشتغلش هنا، زرار «نسخة أخف» بينزّله على طول. الماستر الكامل بجودة أعلى.</div>
+<script>
+  const v = document.getElementById('v');
+  v.addEventListener('error', () => {
+    document.querySelector('.frame').insertAdjacentHTML('afterend',
+      '<div class="note" style="color:#e08a8a">المتصفح رفض التشغيل المباشر — نزّل النسخة الأخف من الزرار تحت.</div>');
+  });
+</script>
+</html>
