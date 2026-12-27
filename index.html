@@ -10,28 +10,37 @@
   h1 { font-size:20px; font-weight:700; margin:6px 0 2px; text-align:center; }
   .sub { color:#b9b3a6; font-size:14px; margin-bottom:14px; }
   .frame { width:100%; max-width:420px; background:#000; border-radius:14px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.6); }
-  video { display:block; width:100%; height:auto; background:#000; }
+  video { display:block; width:100%; height:auto; background:#000; aspect-ratio:9/16; }
   .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
   a.btn { display:inline-block; padding:11px 16px; border-radius:10px; text-decoration:none; font-size:14px; font-weight:600; }
   .full { background:#c9a227; color:#141414; }
-  .light { border:1px solid #4a463d; color:#e6e1d6; }
   .note { max-width:420px; color:#8f897d; font-size:12px; line-height:1.7; margin-top:18px; text-align:center; }
 </style>
 <h1>قصة ٢١ — كفالته ﷺ في بيت جده ووفاة جده</h1>
 <div class="sub">مراجعة الفيلم — ٧:٢٧ · 1080×1920</div>
 <div class="frame">
-  <video id="v" controls playsinline preload="metadata"
-         src="https://github.com/IsmailTayea/sira-ep21/releases/download/ep21/story21_ep21_v5.mp4"></video>
+  <video id="v" controls playsinline preload="metadata"></video>
 </div>
 <div class="row">
-  <a class="btn full" href="https://github.com/IsmailTayea/sira-ep21/releases/download/ep21/story21_ep21_v5.mp4">تحميل الماستر كامل (١٤٦ ميجا)</a>
+  <a class="btn full" href="https://github.com/IsmailTayea/sira-ep21/releases/download/ep21-v5/story21_ep21_v5.mp4">تحميل الماستر كامل (١٦٠ ميجا)</a>
 </div>
-<div class="note">لو الفيديو ماشتغلش عندك، زرار التحميل بينزّل نفس الملف كامل.</div>
+<div class="note" id="note">التشغيل من الموقع مباشرة بجودة الماستر. لو حصل أي مشكلة، زرار التحميل بينزّل نفس الملف كامل.</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
-  const v = document.getElementById('v');
-  v.addEventListener('error', () => {
-    document.querySelector('.frame').insertAdjacentHTML('afterend',
-      '<div class="note" style="color:#e08a8a">المتصفح رفض التشغيل المباشر — نزّل النسخة الأخف من الزرار تحت.</div>');
-  });
+  var v = document.getElementById('v');
+  var note = document.getElementById('note');
+  var src = 'hls/index.m3u8';
+  if (v.canPlayType('application/vnd.apple.mpegurl')) {
+    v.src = src;
+  } else if (window.Hls && window.Hls.isSupported()) {
+    var h = new window.Hls({ maxBufferLength: 30, maxMaxBufferLength: 60 });
+    h.loadSource(src);
+    h.attachMedia(v);
+    h.on(window.Hls.Events.ERROR, function (e, d) {
+      if (d && d.fatal) { note.textContent = 'المتصفح وقف التشغيل — جرّب تحديث الصفحة أو نزّل الماستر من الزرار.'; }
+    });
+  } else {
+    note.textContent = 'المتصفح ده مش بيدعم التشغيل المباشر — نزّل الماستر من الزرار.';
+  }
 </script>
 </html>
